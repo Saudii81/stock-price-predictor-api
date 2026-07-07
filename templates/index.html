@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-graph-up-arrow"></i>
+                StockPredict
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#predictor">Predictor</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/docs" target="_blank">API Docs</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Stock Price Predictor</h1>
+            <p class="lead mb-4">AI-powered next-day stock direction prediction using an ensemble of LSTM, Logistic Regression, and SVM models.</p>
+            <a href="#predictor" class="btn btn-light btn-lg px-5">Get Started</a>
+        </div>
+    </header>
+
+    <section id="predictor" class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-input-cursor"></i> Input Features</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="predictionForm" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Sentiment</label>
+                                        <input type="number" step="any" class="form-control" name="sentiment" placeholder="-0.86" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Sentiment (Positive)</label>
+                                        <input type="number" step="any" class="form-control" name="sentiment_pos" placeholder="0.10" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Sentiment (Neutral)</label>
+                                        <input type="number" step="any" class="form-control" name="sentiment_neu" placeholder="0.75" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Sentiment (Negative)</label>
+                                        <input type="number" step="any" class="form-control" name="sentiment_neg" placeholder="0.15" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Open Price</label>
+                                        <input type="number" step="any" class="form-control" name="Open" placeholder="3953.22" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">High Price</label>
+                                        <input type="number" step="any" class="form-control" name="High" placeholder="4028.57" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Low Price</label>
+                                        <input type="number" step="any" class="form-control" name="Low" placeholder="3929.37" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Close Price</label>
+                                        <input type="number" step="any" class="form-control" name="Close" placeholder="4018.88" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Volume</label>
+                                        <input type="number" step="any" class="form-control" name="Volume" placeholder="21200" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">SMA (5)</label>
+                                        <input type="number" step="any" class="form-control" name="SMA_5" placeholder="4099.69" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">SMA (10)</label>
+                                        <input type="number" step="any" class="form-control" name="SMA_10" placeholder="4078.19" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">EMA (5)</label>
+                                        <input type="number" step="any" class="form-control" name="EMA_5" placeholder="4073.48" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">EMA (10)</label>
+                                        <input type="number" step="any" class="form-control" name="EMA_10" placeholder="4095.93" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">MACD</label>
+                                        <input type="number" step="any" class="form-control" name="MACD" placeholder="-38.27" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">RSI</label>
+                                        <input type="number" step="any" class="form-control" name="RSI" placeholder="28.27" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">OBV</label>
+                                        <input type="number" step="any" class="form-control" name="OBV" placeholder="-84180800" required>
+                                    </div>
+                                </div>
+                                <div class="d-grid gap-2 mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+                                        <span id="btnText">Predict Stock Direction</span>
+                                        <div id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status"></div>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" id="sampleBtn">
+                                        <i class="bi bi-magic"></i> Load Sample Data
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div id="resultSection" class="d-none">
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Prediction Result</h5>
+                            </div>
+                            <div class="card-body text-center" id="resultBody">
+                                <div class="direction-badge mb-3" id="directionBadge">
+                                    <i class="bi bi-arrow-up-circle-fill" id="directionIcon"></i>
+                                    <span id="directionText">UP</span>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6">
+                                        <div class="result-stat">
+                                            <small class="text-muted">Predicted Close</small>
+                                            <h3 class="mb-0" id="predictedPrice">$0.00</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="result-stat">
+                                            <small class="text-muted">Confidence</small>
+                                            <h3 class="mb-0" id="confidence">0%</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="result-stat">
+                                            <small class="text-muted">LSTM Price</small>
+                                            <h5 class="mb-0" id="lstmPrice">$0.00</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="result-stat">
+                                            <small class="text-muted">Timestamp</small>
+                                            <h6 class="mb-0" id="timestamp">-</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-diagram-3"></i> Ensemble Breakdown</h5>
+                            </div>
+                            <div class="card-body" id="ensembleBody">
+                                <div class="d-flex justify-content-around text-center">
+                                    <div>
+                                        <div class="ensemble-badge" id="lrBadge">-</div>
+                                        <small class="text-muted">Logistic Regression</small>
+                                    </div>
+                                    <div>
+                                        <div class="ensemble-badge" id="svcBadge">-</div>
+                                        <small class="text-muted">SVC</small>
+                                    </div>
+                                    <div>
+                                        <div class="ensemble-badge" id="ensembleBadge">-</div>
+                                        <small class="text-muted">Ensemble Vote</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="placeholderSection">
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center py-5">
+                                <i class="bi bi-bar-chart-line" style="font-size:4rem;color:#dee2e6;"></i>
+                                <p class="text-muted mt-3 mb-0">Enter features and submit to see prediction results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">About the Model</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-cpu" style="font-size:2.5rem;color:#4285F4;"></i>
+                            <h5 class="mt-3">LSTM</h5>
+                            <p class="text-muted">Long Short-Term Memory network predicting next-day close price from 20-day historical sequences.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up" style="font-size:2.5rem;color:#34A853;"></i>
+                            <h5 class="mt-3">Logistic Regression</h5>
+                            <p class="text-muted">Classifies stock direction using top 10 selected features plus LSTM predictions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-layers" style="font-size:2.5rem;color:#FBBC05;"></i>
+                            <h5 class="mt-3">SVC Ensemble</h5>
+                            <p class="text-muted">Support Vector Classifier combined with Logistic Regression via majority voting for robust predictions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 StockPredict. Powered by Ensemble ML.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+:root {
+    --google-blue: #4285F4;
+    --google-red: #EA4335;
+    --google-yellow: #FBBC05;
+    --google-green: #34A853;
+    --dark-bg: #1a1a2e;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 100%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand i {
+    color: var(--google-yellow);
+    margin-right: 8px;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(66,133,244,0.1) 0%, transparent 60%);
+}
+
+.hero-section h1 {
+    background: linear-gradient(90deg, #fff, #a8c0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-section .btn-light {
+    background: white;
+    color: var(--dark-bg);
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hero-section .btn-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,255,255,0.2);
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f8f9fa, #fff);
+    border-bottom: 2px solid #f0f0f0;
+    border-radius: 16px 16px 0 0 !important;
+    font-weight: 600;
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--google-blue);
+    box-shadow: 0 0 0 3px rgba(66,133,244,0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--google-blue), #3367d6);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(66,133,244,0.3);
+}
+
+.btn-outline-secondary {
+    border-radius: 12px;
+    border: 1.5px solid #ddd;
+}
+
+.direction-badge {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.direction-badge.up {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    color: var(--google-green);
+}
+
+.direction-badge.down {
+    background: linear-gradient(135deg, #fce4ec, #ffcdd2);
+    color: var(--google-red);
+}
+
+.result-stat {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.ensemble-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.ensemble-badge.up {
+    background: #e8f5e9;
+    color: var(--google-green);
+}
+
+.ensemble-badge.down {
+    background: #fce4ec;
+    color: var(--google-red);
+}
+
+#resultSection {
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 300px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.footer {
+    background: var(--dark-bg);
+    color: rgba(255,255,255,0.7);
+    padding: 24px 0;
+    margin-top: 40px;
+}
+
+.sample-data-btn {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0 40px;
+    }
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .direction-badge {
+        font-size: 1.1rem;
+        padding: 8px 24px;
+    }
+}
